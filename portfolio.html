@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhidatri Singhal — Model Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151d;
+    --ink-2:#1b202c;
+    --paper:#eef0f3;
+    --paper-2:#e2e5ea;
+    --text:#1b1e27;
+    --muted:#5b6270;
+    --line:#c9cdd6;
+    --signal:#3e7c59;
+    --signal-bg:#e3ede7;
+    --data:#c97a2b;
+    --data-bg:#f6e8d8;
+    --code:#2f4b7c;
+    --code-bg:#e3e8f2;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--data); color:#fff;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--code);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:840px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,240,243,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:52px;
+  }
+  .nav-id{
+    font-family:var(--mono); font-size:12.5px; font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .nav-links{
+    display:flex; gap:22px; list-style:none;
+  }
+  .nav-links a{
+    font-family:var(--mono); font-size:12px; text-decoration:none;
+    color:var(--muted); text-transform:lowercase;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .nav-links a:hover{color:var(--text); border-color:var(--line);}
+  @media (max-width:600px){ .nav-links{gap:14px;} .nav-links a{font-size:11px;} }
+
+  /* ---------- HERO / MODEL HEADER ---------- */
+  header.hero{
+    background:
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:#eceef2;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid #000;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(ellipse at 20% 0%, black 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    padding:56px 0 44px;
+  }
+  .card-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11.5px;
+    color:#9fa6b5;
+    border:1px solid #333c4d;
+    padding:5px 10px;
+    border-radius:3px;
+    margin-bottom:22px;
+    background:rgba(255,255,255,0.02);
+  }
+  .card-tag .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:#4fbf7f;
+    box-shadow:0 0 0 3px rgba(79,191,127,0.18);
+  }
+  h1.name{
+    font-family:var(--mono);
+    font-size:clamp(28px, 5.4vw, 44px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    color:#fff;
+    margin-bottom:6px;
+    word-break:break-word;
+  }
+  h1.name .slash{color:#4a5468;}
+  .role-line{
+    font-family:var(--sans);
+    font-size:16px;
+    color:#c3c8d4;
+    font-weight:500;
+    margin-bottom:26px;
+  }
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:#2a3140;
+    border:1px solid #2a3140;
+    margin-bottom:26px;
+    font-family:var(--mono);
+  }
+  .spec-cell{
+    background:var(--ink);
+    padding:12px 14px;
+  }
+  .spec-cell .k{font-size:10.5px; color:#727b8c; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;}
+  .spec-cell .v{font-size:13px; color:#e7e9ee; font-weight:500;}
+  @media (max-width:600px){ .spec-grid{grid-template-columns:1fr 1fr;} }
+
+  .hero-summary{
+    max-width:620px;
+    font-size:14.5px;
+    color:#b7bcc8;
+    line-height:1.65;
+    border-left:2px solid #3a4356;
+    padding-left:14px;
+  }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{
+    padding:52px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .eyebrow{
+    display:flex; align-items:baseline; gap:10px;
+    margin-bottom:26px;
+  }
+  .eyebrow .key{
+    font-family:var(--mono); font-size:12.5px; font-weight:600;
+    color:var(--code);
+  }
+  .eyebrow .key::after{content:":";}
+  .eyebrow .rule{
+    flex:1; height:1px; background:var(--line);
+  }
+  .eyebrow .count{
+    font-family:var(--mono); font-size:11px; color:var(--muted);
+  }
+
+  .reveal{
+    opacity:0; transform:translateY(14px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ---------- CAPABILITIES ---------- */
+  .cap-groups{display:flex; flex-direction:column; gap:16px;}
+  .cap-row{display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;}
+  .cap-label{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted);
+    width:130px; flex-shrink:0; padding-top:4px;
+  }
+  .cap-tags{display:flex; flex-wrap:wrap; gap:7px; flex:1;}
+  .tag{
+    font-family:var(--mono); font-size:12px;
+    padding:4px 9px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--text);
+  }
+
+  /* ---------- FINE-TUNING RUNS (experience) ---------- */
+  .run{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:20px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .run:first-child{border-top:none;}
+  .run-version{
+    font-family:var(--mono); font-size:12px; color:var(--data); font-weight:600;
+    padding-top:2px;
+  }
+  .run-version .date{display:block; color:var(--muted); font-weight:400; margin-top:3px; font-size:11px;}
+  .run-title{font-size:15.5px; font-weight:700; margin-bottom:2px;}
+  .run-org{font-size:13px; color:var(--muted); margin-bottom:10px; font-style:normal;}
+  .run ul{list-style:none;}
+  .run li{
+    font-size:13.5px; color:#3a3f4a;
+    padding-left:16px; position:relative;
+    margin-bottom:6px; line-height:1.55;
+  }
+  .run li::before{
+    content:"›"; position:absolute; left:0; top:0;
+    color:var(--code); font-weight:700;
+  }
+  @media (max-width:560px){ .run{grid-template-columns:1fr;} .run-version{padding-top:0;} }
+
+  /* ---------- BENCHMARKS (projects) ---------- */
+  .bench-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width:640px){ .bench-grid{grid-template-columns:1fr;} }
+  .bench-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:18px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .bench-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .bench-name{font-size:14.5px; font-weight:700; line-height:1.3;}
+  .bench-year{font-family:var(--mono); font-size:10.5px; color:var(--muted); white-space:nowrap; padding-top:2px;}
+  .bench-desc{font-size:13px; color:var(--muted); line-height:1.55;}
+  .bench-metric{
+    display:inline-flex; align-self:flex-start;
+    align-items:center; gap:6px;
+    font-family:var(--mono); font-size:11.5px; font-weight:600;
+    color:var(--signal);
+    background:var(--signal-bg);
+    padding:4px 9px; border-radius:3px;
+  }
+  .bench-metric.lead{color:var(--code); background:var(--code-bg);}
+
+  /* ---------- TRAINING DATA (education) ---------- */
+  .edu-card{
+    display:grid; grid-template-columns:1fr auto; gap:14px;
+    align-items:baseline;
+    padding:16px 18px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:5px;
+  }
+  .edu-degree{font-weight:700; font-size:15px; margin-bottom:3px;}
+  .edu-school{font-size:13px; color:var(--muted);}
+  .edu-meta{text-align:right; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .edu-meta .score{display:block; color:var(--data); font-weight:600; margin-top:4px; font-size:13px;}
+
+  .cert-list{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
+  .cert-list .tag{background:var(--paper-2);}
+
+  /* ---------- PUBLICATION ---------- */
+  .pub{
+    background:#fff; border:1px solid var(--line); border-radius:5px;
+    padding:18px 20px;
+    border-left:3px solid var(--data);
+  }
+  .pub-title{font-weight:700; font-size:14.5px; margin-bottom:4px;}
+  .pub-venue{font-family:var(--mono); font-size:12px; color:var(--muted);}
+
+  /* ---------- DEPLOY / CONTACT (footer) ---------- */
+  footer{
+    background:linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    color:#eceef2;
+    padding:56px 0 40px;
+  }
+  footer .eyebrow .key{color:#7fb99a;}
+  footer .eyebrow .rule{background:#2a3140;}
+  footer .eyebrow .count{color:#727b8c;}
+  .deploy-status{
+    font-family:var(--mono); font-size:12.5px; color:#9fa6b5;
+    display:flex; align-items:center; gap:8px; margin-bottom:22px;
+  }
+  .deploy-status .dot{width:6px; height:6px; border-radius:50%; background:#4fbf7f; box-shadow:0 0 0 3px rgba(79,191,127,0.18);}
+  .deploy-msg{
+    font-size:22px; font-weight:700; color:#fff; max-width:520px;
+    line-height:1.35; margin-bottom:30px;
+  }
+  .endpoints{
+    display:flex; flex-direction:column; gap:0;
+    border:1px solid #2a3140; border-radius:5px; overflow:hidden;
+  }
+  .endpoint{
+    display:flex; align-items:center; gap:14px;
+    padding:13px 16px;
+    text-decoration:none;
+    border-top:1px solid #2a3140;
+    transition:background .15s ease;
+  }
+  .endpoint:first-child{border-top:none;}
+  .endpoint:hover{background:rgba(255,255,255,0.03);}
+  .endpoint .verb{
+    font-family:var(--mono); font-size:11px; font-weight:700;
+    color:#4fbf7f; background:rgba(79,191,127,0.1);
+    padding:3px 7px; border-radius:3px; width:44px; text-align:center; flex-shrink:0;
+  }
+  .endpoint .path{font-family:var(--mono); font-size:13px; color:#e7e9ee;}
+  .endpoint .sub{font-size:11.5px; color:#727b8c; margin-left:auto;}
+  footer .foot-note{
+    margin-top:30px; font-family:var(--mono); font-size:11px; color:#565e6f;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-id">siddhidatri-singhal</div>
+    <ul class="nav-links">
+      <li><a href="#capabilities">capabilities</a></li>
+      <li><a href="#runs">experience</a></li>
+      <li><a href="#benchmarks">projects</a></li>
+      <li><a href="#deploy">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="card-tag"><span class="dot"></span>model card · status: available for hire</div>
+    <h1 class="name">siddhidatri<span class="slash">/</span>singhal</h1>
+    <div class="role-line">AI &amp; Machine Learning Engineer — NLP · Computer Vision · Generative AI</div>
+
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="k">Base</div>
+        <div class="v">B.Tech, Artificial Intelligence</div>
+      </div>
+      <div class="spec-cell">
+        <div class="k">Released</div>
+        <div class="v">May 2026</div>
+      </div>
+      <div class="spec-cell">
+        <div class="k">Location</div>
+        <div class="v">India</div>
+      </div>
+    </div>
+
+    <p class="hero-summary">
+      Trained across machine learning, deep learning, NLP, computer vision, and generative AI through
+      internships and applied projects. Fluent in Python, SQL, TensorFlow, and Scikit-learn, with practical
+      exposure to REST APIs, cloud infrastructure, and end-to-end AI application development.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="capabilities">
+    <div class="eyebrow"><span class="key">capabilities</span><span class="rule"></span><span class="count">6 categories</span></div>
+    <div class="cap-groups">
+      <div class="cap-row reveal">
+        <div class="cap-label">languages</div>
+        <div class="cap-tags">
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">C</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-label">ai / ml</div>
+        <div class="cap-tags">
+          <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Generative AI</span><span class="tag">NLP</span><span class="tag">Computer Vision</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-label">databases</div>
+        <div class="cap-tags">
+          <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-label">development</div>
+        <div class="cap-tags">
+          <span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">SDLC</span><span class="tag">Node.js</span><span class="tag">Spring Boot</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-label">cloud &amp; tools</div>
+        <div class="cap-tags">
+          <span class="tag">AWS</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="cap-row reveal">
+        <div class="cap-label">concepts</div>
+        <div class="cap-tags">
+          <span class="tag">DSA</span><span class="tag">DBMS</span><span class="tag">Agile</span><span class="tag">Prompt Engineering</span><span class="tag">Model Evaluation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="runs">
+    <div class="eyebrow"><span class="key">fine_tuning_runs</span><span class="rule"></span><span class="count">2 internships</span></div>
+
+    <div class="run reveal">
+      <div class="run-version">v2.0<span class="date">2026</span></div>
+      <div>
+        <div class="run-title">AI Intern</div>
+        <div class="run-org">ContentKosh</div>
+        <ul>
+          <li>Developed Generative AI content automation workflows using NLP techniques, reducing manual content generation effort by 30%.</li>
+          <li>Supported prompt engineering and workflow optimization for AI-based content automation applications.</li>
+          <li>Participated in testing, debugging, performance monitoring, and documentation of AI-based solutions.</li>
+          <li>Collaborated with development teams on scalable AI workflows and software engineering practices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="run reveal">
+      <div class="run-version">v1.0<span class="date">2023</span></div>
+      <div>
+        <div class="run-title">AI/ML Analyst Trainee</div>
+        <div class="run-org">Corizo (Remote)</div>
+        <ul>
+          <li>Analyzed healthcare datasets using SQL and Python for data extraction, preprocessing, and model development.</li>
+          <li>Built and evaluated ML models (Logistic Regression, Random Forest), improving prediction accuracy by 15%.</li>
+          <li>Applied feature engineering and hyperparameter tuning to optimize model performance and evaluation metrics.</li>
+          <li>Collaborated using Git-based workflows and Agile methodologies in team environments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks">
+    <div class="eyebrow"><span class="key">benchmarks</span><span class="rule"></span><span class="count">4 projects</span></div>
+    <div class="bench-grid">
+
+      <div class="bench-card reveal">
+        <div class="bench-top">
+          <div class="bench-name">Mindscapes — Mental Health Prediction Platform</div>
+          <div class="bench-year">2025</div>
+        </div>
+        <div class="bench-desc">Full-stack platform (team lead) integrating Python ML models with a Node.js backend and REST APIs for real-time predictions; applied NLP and predictive analytics on survey data for risk assessment.</div>
+        <span class="bench-metric lead">role: team lead</span>
+      </div>
+
+      <div class="bench-card reveal">
+        <div class="bench-top">
+          <div class="bench-name">Heart Disease Prediction System</div>
+          <div class="bench-year">2023</div>
+        </div>
+        <div class="bench-desc">Trained and evaluated ML models (Random Forest, SVM, Logistic Regression) for cardiovascular risk prediction, with feature engineering and preprocessing.</div>
+        <span class="bench-metric">accuracy +12%</span>
+      </div>
+
+      <div class="bench-card reveal">
+        <div class="bench-top">
+          <div class="bench-name">Distracted Driver Detection System</div>
+          <div class="bench-year">2025</div>
+        </div>
+        <div class="bench-desc">Deep learning system using TensorFlow and computer vision to classify distracted driving behaviors (texting, phone use, eating) for real-time risk assessment.</div>
+        <span class="bench-metric">domain: computer vision</span>
+      </div>
+
+      <div class="bench-card reveal">
+        <div class="bench-top">
+          <div class="bench-name">STAN — Smart Text Analysis &amp; Summarization</div>
+          <div class="bench-year">2025</div>
+        </div>
+        <div class="bench-desc">NLP system using transformer models for text summarization and analysis, with multilingual preprocessing pipelines and modular APIs.</div>
+        <span class="bench-metric">domain: NLP</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="publication">
+    <div class="eyebrow"><span class="key">publications</span><span class="rule"></span><span class="count">1</span></div>
+    <div class="pub reveal">
+      <div class="pub-title">Mindscapes: Mental Health Prediction Using Machine Learning</div>
+      <div class="pub-venue">PEACE Conference · 2026</div>
+    </div>
+  </section>
+
+  <section id="training-data">
+    <div class="eyebrow"><span class="key">training_data</span><span class="rule"></span><span class="count">education</span></div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">B.Tech in Artificial Intelligence</div>
+        <div class="edu-school">SRM Institute of Science and Technology</div>
+      </div>
+      <div class="edu-meta">
+        2022 – 2026
+        <span class="score">CGPA 8.6/10</span>
+      </div>
+    </div>
+    <div class="cert-list reveal">
+      <span class="tag">AICTE AWS AI-ML Virtual Internship</span>
+      <span class="tag">SQL for Data Science — Coursera</span>
+      <span class="tag">Cisco: Introduction to Modern AI</span>
+    </div>
+  </section>
+
+</main>
+
+<footer id="deploy">
+  <div class="wrap">
+    <div class="eyebrow"><span class="key">deploy</span><span class="rule"></span><span class="count">reach the model</span></div>
+    <div class="deploy-status"><span class="dot"></span>accepting new opportunities — internships &amp; full-time roles</div>
+    <div class="deploy-msg">Open to AI/ML, NLP, and applied GenAI roles. Reach out below.</div>
+
+    <div class="endpoints">
+      <a class="endpoint" href="mailto:siddhidatri2004@gmail.com">
+        <span class="verb">POST</span>
+        <span class="path">/contact/email</span>
+        <span class="sub">siddhidatri2004@gmail.com</span>
+      </a>
+      <a class="endpoint" href="tel:+917995610842">
+        <span class="verb">CALL</span>
+        <span class="path">/contact/phone</span>
+        <span class="sub">+91 79956 10842</span>
+      </a>
+      <a class="endpoint" href="#">
+        <span class="verb">GET</span>
+        <span class="path">/profile/linkedin</span>
+        <span class="sub">add your URL</span>
+      </a>
+      <a class="endpoint" href="#">
+        <span class="verb">GET</span>
+        <span class="path">/profile/github</span>
+        <span class="sub">add your URL</span>
+      </a>
+    </div>
+
+    <div class="foot-note">// last updated: july 2026</div>
+  </div>
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
